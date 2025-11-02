@@ -1,0 +1,28 @@
+<link rel="stylesheet" href="{{ url_for("static", filename="css/fix-image-containers.css") }}">
+{% extends 'base.html' %}
+{% block content %}
+<h2>Carrito</h2>
+{% if items %}
+<table class="table">
+  <thead><tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr></thead>
+  <tbody>
+    {% for it in items %}
+    <tr>
+      <td>{{ it.product.title }}</td>
+      <td>x{{ it.qty }}</td>
+      <td>${{ '%.0f'|format(it.product.price) }}</td>
+      <td>${{ '%.0f'|format(it.subtotal) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<div class="total">Total: <strong>${{ '%.0f'|format(total) }}</strong></div>
+<form method="post" action="{{ url_for('checkout') }}" class="checkout-form">
+  <input name="name" placeholder="Nombre completo" required>
+  <input name="email" type="email" placeholder="Correo electrónico" required>
+  <button type="submit" class="cta">Finalizar compra</button>
+</form>
+{% else %}
+<p>Tu carrito está vacío.</p>
+{% endif %}
+{% endblock %}

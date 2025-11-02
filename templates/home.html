@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <h2>Bienvenido a LibroLince</h2>
+  <p>LibroLince es una tienda web para explorar, buscar y comprar libros. Cuenta con categorías,
+  buscador en vivo (insensible a tildes) y carrito de compras.</p>
+  <a class="btn" href="{{ url_for('login') }}">Iniciar sesión</a>
+</section>
+
+<section class="info">
+  <h3>¿Qué encontrarás aquí?</h3>
+  <ul>
+    <li>Catálogo por categorías</li>
+    <li>Buscador instantáneo por título y autor</li>
+    <li>Carrito y checkout básico</li>
+  </ul>
+  <p>Comienza iniciando sesión o <a href="{{ url_for('shop') }}">entra directo a la tienda</a>.</p>
+</section>
+{% endblock %}

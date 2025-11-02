@@ -1,0 +1,9 @@
+<link rel="stylesheet" href="{{ url_for("static", filename="css/fix-image-containers.css") }}">
+{% extends 'base.html' %}
+{% block content %}
+<h2>Resumen de compra</h2>
+<p>Gracias por tu compra, {{ order.customer_name }}.</p>
+<p>Se envió confirmación a: {{ order.customer_email }}</p>
+<p>Total pagado: <strong>${{ '%.0f'|format(order.total) }}</strong></p>
+<a href="{{ url_for('index') }}" class="btn-link">Volver a inicio</a>
+{% endblock %}

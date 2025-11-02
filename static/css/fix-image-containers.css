@@ -1,0 +1,55 @@
+/* === Responsive overrides to adapt container height to each image ===
+   These rules avoid fixed heights and let images determine the card/container height.
+   They are safe overrides for Bootstrap-like cards and grids.
+*/
+img,
+.card img,
+.card-img,
+.card-img-top,
+.card-img-bottom {
+  width: 100% !important;
+  height: auto !important;     /* let height flow from image ratio */
+  object-fit: contain !important; /* avoid cropping */
+  display: block;
+}
+
+/* Make card/container auto-height */
+.card,
+.product-card,
+.product,
+.item-card,
+.gallery-item,
+.grid-item,
+figure {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* If any wrappers were forcing an aspect ratio or fixed height */
+.image-wrapper,
+.card-image,
+.product-image,
+.thumb,
+.thumbnail {
+  height: auto !important;
+  aspect-ratio: auto !important;
+  overflow: visible !important;
+}
+
+/* Avoid stretched images inside flex containers */
+.card .d-flex > img,
+.flex img {
+  flex: 0 0 auto !important;
+}
+
+/* Ensure columns wrap naturally */
+.row [class*="col"] {
+  align-self: stretch; /* allow equal heights without fixing image height */
+}
+
+/* Optional: cap extreme large originals while remaining responsive */
+.responsive-img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}

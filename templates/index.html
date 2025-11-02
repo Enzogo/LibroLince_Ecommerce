@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="{{ url_for("static", filename="css/fix-image-containers.css") }}">
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <h2>Encuentra tu próximo libro</h2>
+  <a class="btn" href="{{ url_for('login') }}">Inicio</a>
+  <input id="search" placeholder="Buscar títulos o autores...">
+</section>
+<section class="categories">
+  <div id="cat-chips">
+    <section class="categories">
+  <h3>Categorías</h3>
+  <div id="cat-chips">
+    <!-- NUEVO: botón para ver todo -->
+    <button class="chip is-active" data-slug="">Todo</button>
+
+    {% for c in categories %}
+      <button class="chip" data-slug="{{ c.slug }}">{{ c.name }}</button>
+    {% endfor %}
+  </div>
+</section>
+  </div>
+</section>
+<section>
+  <h3>Productos</h3>
+  <div id="grid" class="grid">
+    {% for p in products %}
+      <div class="card">
+        <img src="{{ p.image_url or url_for('static', filename='img/placeholder.png') }}" alt="{{ p.title }}">
+        <h4>{{ p.title }}</h4>
+        <p class="muted">{{ p.author }}</p>
+        <strong>${{ '%.0f'|format(p.price) }}</strong>
+        <button class="add" data-id="{{ p.id }}">Agregar al carrito</button>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

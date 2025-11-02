@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibroLince</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for("static", filename="css/fix-image-containers.css") }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1>LibroLince</h1>
+      <nav>
+  <a href="{{ url_for('home') }}">Inicio</a>
+  <a href="{{ url_for('shop') }}">Tienda</a>
+  <a href="{{ url_for('cart_view') }}">Carrito</a>
+  {% if session.get('user_id') %}
+    <span>Hola, {{ session.get('user_name') }}</span>
+    <a href="{{ url_for('logout') }}">Salir</a>
+  {% else %}
+    <a href="{{ url_for('login') }}">Login</a>
+  {% endif %}
+</nav>
+    </div>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <div class="container">© {{ 2025 }} LibroLince</div>
+  </footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
